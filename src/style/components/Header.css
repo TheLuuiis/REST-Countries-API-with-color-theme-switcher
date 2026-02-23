@@ -1,0 +1,33 @@
+header {
+    width: 100%;
+    height: auto;
+    padding: 20px 40px;
+    position: relative;
+    background-color: hsl(209, 23%, 22%);
+}
+
+header nav {
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav p {
+    color: var(--textWhite);
+    font-size: 17px;
+    font-weight: 600;
+    text-align: start;
+    transition: .3s ease-in-out;
+}
+
+.container__theme {
+    width: auto;
+    height: auto;
+}
+
+.container__theme svg {
+    cursor: pointer;
+    transition: .3s ease-in-out;
+}

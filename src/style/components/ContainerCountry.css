@@ -1,0 +1,9 @@
+.container__country {
+    gap: 25px;
+    width: 100%;
+    height: 1000px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border: 1px solid white;
+}
