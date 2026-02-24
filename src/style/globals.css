@@ -5,6 +5,22 @@
     --textBlack: hsl(200, 15%, 8%);
     --borderRadius: .5rem;
     --fontFamily: 'Onest';
+
+    --bgApp: hsl(0, 0%, 98%);
+    --bgSurface: hsl(0, 0%, 100%);
+    --textPrimary: hsl(200, 15%, 8%);
+    --textMuted: hsl(200, 15%, 35%);
+    --placeholder: hsl(200, 10%, 45%);
+    --focusBorder: hsl(200, 10%, 70%);
+}
+
+html[data-theme='dark'] {
+    --bgApp: hsl(207, 26%, 17%);
+    --bgSurface: hsl(209, 23%, 22%);
+    --textPrimary: hsl(0, 0%, 99%);
+    --textMuted: hsl(0, 0%, 80%);
+    --placeholder: hsl(0, 0%, 80%);
+    --focusBorder: hsl(0, 0%, 60%);
 }
 
 * {
@@ -19,5 +35,19 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    background-color: hsl(207, 26%, 17%);
+    color: var(--textPrimary);
+    background-color: var(--bgApp);
+    transition: background-color .3s ease-in-out, color .3s ease-in-out;
+}
+
+header,
+.input input,
+.filter__country,
+.card__country,
+.card__description__country h2,
+.card__description__country p,
+.container__theme,
+.container__theme svg,
+.input svg {
+    transition: background-color .3s ease-in-out, color .3s ease-in-out, border-color .3s ease-in-out, fill .3s ease-in-out;
 }

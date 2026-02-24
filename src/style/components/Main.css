@@ -32,7 +32,7 @@
     font-size: 16px;
     font-weight: 500;
     text-align: start;
-    color: var(--textWhite);
+    color: var(--textPrimary);
     opacity: 1;
     position: relative;
     white-space: middle;
@@ -40,28 +40,29 @@
     transition: .3s ease-in-out;
     border: 1px solid transparent;
     border-radius: var(--borderRadius);
-    background-color: hsl(209, 23%, 22%);
+    background-color: var(--bgSurface);
 }
 
 .input input:focus {
-    border: 1px solid #ccc;
+    border: 1px solid var(--focusBorder);
 }
 
 .input svg {
     left: 1%;
     bottom: 30%;
+    color: var(--textMuted);
     position: absolute;
 }
 
 ::placeholder {
-    color: #ccc;
+    color: var(--placeholder);
 }
 
 /* Select */
 .filter__country{
     width: auto;
     height: auto;
-    color: #ccc;
+    color: var(--textMuted);
     padding: 8px 25px;
     font-size: 16px;
     font-weight: 500;
@@ -70,9 +71,9 @@
     transition: .3s ease-in-out;
     border: 1px solid transparent;
     border-radius: var(--borderRadius);
-    background-color: hsl(209, 23%, 22%);
+    background-color: var(--bgSurface);
 }
 
 .filter__country:focus {
-    border: 1px solid #ccc;
+    border: 1px solid var(--focusBorder);
 }
