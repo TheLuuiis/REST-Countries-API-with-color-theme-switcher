@@ -16,7 +16,7 @@ header nav {
 
 header nav p {
     color: var(--textWhite);
-    font-size: 17px;
+    font-size: 18.5px;
     font-weight: 600;
     text-align: start;
     transition: .3s ease-in-out;

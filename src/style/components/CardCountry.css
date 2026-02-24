@@ -1,6 +1,6 @@
 .card__country {
     width: 279.16px;
-    height: 359.778px;
+    height: 395px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -13,7 +13,7 @@
 
 .card__country img {
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
     border-top-left-radius: 1rem;
     border-top-right-radius: 1rem;
@@ -26,9 +26,9 @@
     padding: 0px 20px;
 }
 
-.card__description__country h1 {
+.card__description__country h2 {
     color: var(--textWhite);
-    font-size: 28px;
+    font-size: 25px;
     font-weight: 600;
     text-align: start;
     margin: 0px 0px 15px;

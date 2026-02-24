@@ -1,17 +1,16 @@
 import '../style/components/CardCountry.css';
 
-const CardCountry = () => {
+const CardCountry = ({ name, flag, population, region, capital }) => {
     return (  
         <div className="card__country">
-            <img src="/src/assets/image/ar.png" alt="argentina" />
+            <img src={flag} alt={name} />
             <div className="card__description__country">
-                <h1>Argentina</h1>
-                <p>Population: 303233</p>
-                <p>Region: America</p>
-                <p>Capital: Buenos aires</p>
+                <h2>{name}</h2>
+                <p>Capital: {capital}</p>
+                <p>Region: {region}</p>
+                <p>Population: {population.toLocaleString()}</p>
             </div>
         </div>
-        
     );
 }
  
