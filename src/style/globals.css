@@ -7,16 +7,32 @@
     --fontFamily: 'Onest';
 
     --bgApp: hsl(0, 0%, 98%);
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-width: 300px;
+}
     --bgSurface: hsl(0, 0%, 100%);
     --textPrimary: hsl(200, 15%, 8%);
     --textMuted: hsl(200, 15%, 35%);
-    --placeholder: hsl(200, 10%, 45%);
+    min-height: 100dvh;
     --focusBorder: hsl(200, 10%, 70%);
 }
 
 html[data-theme='dark'] {
     --bgApp: hsl(207, 26%, 17%);
     --bgSurface: hsl(209, 23%, 22%);
+
+img,
+svg {
+    max-width: 100%;
+}
     --textPrimary: hsl(0, 0%, 99%);
     --textMuted: hsl(0, 0%, 80%);
     --placeholder: hsl(0, 0%, 80%);
@@ -28,6 +44,7 @@ html[data-theme='dark'] {
     padding: 0;
     box-sizing: border-box;
     font-family: var(--fontFamily);
+
 }
 
 .container__app {
@@ -50,4 +67,10 @@ header,
 .container__theme svg,
 .input svg {
     transition: background-color .3s ease-in-out, color .3s ease-in-out, border-color .3s ease-in-out, fill .3s ease-in-out;
+}
+
+@media (max-width: 420px) {
+    :root {
+        --borderRadius: .45rem;
+    }
 }

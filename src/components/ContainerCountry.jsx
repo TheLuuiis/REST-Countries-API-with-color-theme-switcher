@@ -1,10 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import '../style/components/ContainerCountry.css';
 import CardCountry from './CardCountry';
-import { useEffect } from 'react';
 
 const ContainerCountry = ({ searchTerm, selectedRegion }) => {
-
     const [countries, setCountries] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -12,7 +10,7 @@ const ContainerCountry = ({ searchTerm, selectedRegion }) => {
         const fetchCountries = async () => {
             try {
                 const response = await fetch(
-                    'https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags'
+                    'https://restcountries.com/v3.1/all?fields=cca3,name,capital,region,population,flags'
                 );
                 const data = await response.json();
                 setCountries(data);
@@ -20,12 +18,13 @@ const ContainerCountry = ({ searchTerm, selectedRegion }) => {
                 console.error("Error:", error);
             } finally {
                 setLoading(false);
-            };
+            }
         };
+
         fetchCountries();
     }, []);
 
-        const normalizedSearch = searchTerm.trim().toLowerCase();
+    const normalizedSearch = searchTerm.trim().toLowerCase();
 
     const filteredCountries = countries.filter((country) => {
         const countryName = country.name?.common?.toLowerCase() ?? '';
@@ -42,20 +41,21 @@ const ContainerCountry = ({ searchTerm, selectedRegion }) => {
 
     if (loading) return <p>Cargando países...</p>;
 
-    return (  
+    return (
         <div className="container__country">
             {filteredCountries.map((country) => (
                 <CardCountry
-                    key={country.name.common}
+                    key={country.cca3}
+                    code={country.cca3}
                     name={country.name.common}
                     flag={country.flags.png}
                     population={country.population}
                     region={country.region}
                     capital={country.capital?.[0] ?? "N/A"}
                 />
-            ))};
+            ))}
         </div>
     );
 }
- 
+
 export default ContainerCountry;

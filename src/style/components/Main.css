@@ -2,25 +2,29 @@
     width: 100%;
     height: 100%;
     min-height: 92.4dvh;
-    padding: 15px 40px 45px;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 15px clamp(14px, 3vw, 40px) 45px;
 }
 
 .container__filter {
     width: 100%;
     height: auto;
     display: flex;
-    margin: 32px 0px 32px;
+    gap: 20px;
+    margin: clamp(20px, 2.8vw, 32px) 0 clamp(24px, 2.8vw, 34px);
     justify-content: space-between;
+    align-items: center;
 }
 
 .container__filter {
-    width: auto;
+    width: 100%;
     height: auto;
     position: relative;
 }
 
 .input {
-    width: 300px;
+    width: min(100%, 430px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -28,8 +32,9 @@
 
 .input input {
     width: 100%;
-    padding: 8px 45px;
-    font-size: 16px;
+    min-height: 44px;
+    padding: 10px 45px;
+    font-size: clamp(.92rem, 1vw, 1rem);
     font-weight: 500;
     text-align: start;
     color: var(--textPrimary);
@@ -48,8 +53,9 @@
 }
 
 .input svg {
-    left: 1%;
-    bottom: 30%;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
     color: var(--textMuted);
     position: absolute;
 }
@@ -60,11 +66,12 @@
 
 /* Select */
 .filter__country{
-    width: auto;
+    width: min(100%, 250px);
     height: auto;
     color: var(--textMuted);
-    padding: 8px 25px;
-    font-size: 16px;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: clamp(.92rem, 1vw, 1rem);
     font-weight: 500;
     text-align: start;
     outline: none;
@@ -76,4 +83,33 @@
 
 .filter__country:focus {
     border: 1px solid var(--focusBorder);
+}
+
+@media (max-width: 900px) {
+    .container__main {
+        min-height: auto;
+        padding-bottom: 36px;
+    }
+
+    .container__filter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .input,
+    .filter__country {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .container__main {
+        padding: 12px 12px 30px;
+    }
+
+    .input input,
+    .filter__country {
+        min-height: 42px;
+    }
 }
